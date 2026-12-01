@@ -113,7 +113,7 @@ export function Work() {
 
                 {tabs.length > 1 && (
                   <div
-                    className="-mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 no-scrollbar lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
+                    className="flex w-full flex-wrap items-center gap-2 lg:justify-end"
                     dir={dir}
                   >
                     {tabs.map((tab) => {

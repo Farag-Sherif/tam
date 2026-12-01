@@ -41,11 +41,11 @@ export function WorkshopCrew() {
           </div>
         </div>
 
-        {/* Bottom Strip: Small Crew Photo + Lime Badge + Crew Details */}
+        {/* Bottom Strip: Crew Photo + Crew Details */}
         <Reveal delay={0.12}>
-          <div className="mt-12 grid items-center gap-6 border-t border-white/10 pt-8 md:grid-cols-12">
-            <div className="flex items-center gap-4 md:col-span-5">
-              <div className="h-20 w-32 shrink-0 overflow-hidden bg-surface-1">
+          <div className="mt-12 grid items-center gap-8 border-t border-white/10 pt-8 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden bg-surface-1">
                 <img
                   src={ws.crewImg}
                   alt={
@@ -54,20 +54,18 @@ export function WorkshopCrew() {
                       : "TAM crew installing exhibition booth"
                   }
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover bg-surface-1"
                 />
-              </div>
-              <div className="flex h-20 w-24 shrink-0 items-center justify-center bg-lime p-2 text-center">
-                <span className="caption-4 font-bold leading-tight text-ink">
-                  {ws.precisionClaim}
-                </span>
               </div>
             </div>
 
-            <div className="md:col-span-7">
-              <h3 className="title-2 font-bold text-white">{ws.crewTitle}</h3>
-              <p className="body-6 mt-1.5 text-white/65 leading-relaxed">{ws.crewText}</p>
-              <span className="caption-5 mt-1 block text-lime/80">{ws.precisionSub}</span>
+            <div className="lg:col-span-7">
+              <span className="caption-3 block text-lime">{ws.precisionClaim}</span>
+              <h3 className="heading-4 mt-2 font-bold text-white">{ws.crewTitle}</h3>
+              <p className="body-6 mt-3 text-white/70 leading-relaxed">{ws.crewText}</p>
+              <span className="caption-4 mt-4 inline-block border-s-2 border-lime ps-3 text-white/80">
+                {ws.precisionSub}
+              </span>
             </div>
           </div>
         </Reveal>

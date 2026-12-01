@@ -108,6 +108,26 @@ export function Hero() {
     heroSlides[1]?.imageUrl ||
     "/media/profile/tam_flagship_booth.jpg";
 
+  const localizeCardField = (value: string | undefined, arFallback: string) => {
+    if (!value) return undefined;
+    if (lang === "ar" && !/[\u0600-\u06FF]/.test(value)) {
+      return arFallback;
+    }
+    return value;
+  };
+
+  const showcaseCard = hero?.cards?.[0];
+  const showcaseBadge =
+    localizeCardField(showcaseCard?.badge, "جناح مخصص · طابقين") ||
+    hero?.card_label ||
+    (lang === "ar" ? "جناح تام الرئيسي" : "TAM Flagship Booth");
+  const showcaseTitle =
+    localizeCardField(showcaseCard?.title, "جناح رئيسي — إضاءة معمارية متكاملة") ||
+    c.workshop.precisionClaim;
+  const showcaseSubtitle =
+    localizeCardField(showcaseCard?.subtitle, "120 م² · تصنيع داخل ورشة تام") ||
+    hero?.checks?.[1];
+
   const goPrev = () => {
     setActiveIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   };
@@ -318,14 +338,14 @@ export function Hero() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <span className="caption-3 block text-lime">
-                {hero?.cards?.[0]?.badge || hero?.card_label || (lang === "ar" ? "جناح تام الرئيسي" : "TAM Flagship Booth")}
+                {showcaseBadge}
               </span>
               <h2 className="heading-2 mt-2 font-bold text-white">
-                {hero?.cards?.[0]?.title || c.workshop.precisionClaim}
+                {showcaseTitle}
               </h2>
-              {(hero?.cards?.[0]?.subtitle || hero?.checks?.[1]) && (
+              {showcaseSubtitle && (
                 <p className="body-6 mt-2 max-w-[54ch] text-white/65">
-                  {hero?.cards?.[0]?.subtitle || hero?.checks?.[1]}
+                  {showcaseSubtitle}
                 </p>
               )}
             </div>
@@ -339,7 +359,7 @@ export function Hero() {
             <div className="mt-8 overflow-hidden bg-surface-1">
               <img
                 src={showcaseImage}
-                alt={hero?.cards?.[0]?.title || "TAM Exhibition Booth"}
+                alt={showcaseTitle || "TAM Exhibition Booth"}
                 onError={(e) => {
                   const img = e.currentTarget as HTMLImageElement;
                   if (!img.src.endsWith("/media/profile/tam_flagship_booth.jpg")) {
