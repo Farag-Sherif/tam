@@ -98,6 +98,7 @@
   html[lang="ar"] button,
   html[lang="ar"] select {
     font-family: var(--font-ar);
+    line-height: 1.6;
   }
 
   ::selection {
@@ -134,33 +135,46 @@
     @apply text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight;
   }
   html[lang="ar"] .heading-1 {
-    line-height: 1.18;
+    line-height: 1.5;
+    letter-spacing: 0;
   }
 
   .heading-2 {
     @apply text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight;
   }
   html[lang="ar"] .heading-2 {
-    line-height: 1.22;
+    line-height: 1.5;
+    letter-spacing: 0;
   }
 
   .heading-3 {
     @apply text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight;
   }
   html[lang="ar"] .heading-3 {
-    line-height: 1.26;
+    line-height: 1.5;
+    letter-spacing: 0;
   }
 
   .heading-4 {
     @apply text-2xl md:text-3xl font-semibold tracking-tight;
   }
+  html[lang="ar"] .heading-4 {
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
 
   .heading-5 {
     @apply text-xl md:text-2xl font-semibold;
   }
+  html[lang="ar"] .heading-5 {
+    line-height: 1.5;
+  }
 
   .heading-6 {
     @apply text-lg md:text-xl font-semibold;
+  }
+  html[lang="ar"] .heading-6 {
+    line-height: 1.5;
   }
 
   .title-1 {
@@ -177,6 +191,19 @@
   }
   .title-5 {
     @apply text-xs font-medium;
+  }
+  html[lang="ar"] .title-1,
+  html[lang="ar"] .title-2,
+  html[lang="ar"] .title-3,
+  html[lang="ar"] .title-4,
+  html[lang="ar"] .title-5,
+  html[lang="ar"] .body-1,
+  html[lang="ar"] .body-2,
+  html[lang="ar"] .body-3,
+  html[lang="ar"] .body-4,
+  html[lang="ar"] .body-5,
+  html[lang="ar"] .body-6 {
+    line-height: 1.6;
   }
 
   .body-1 {

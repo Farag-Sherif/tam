@@ -259,7 +259,11 @@ export function Hero() {
                 </div>
               ) : (
                 <Reveal>
-                  <h1 className="heading-1 font-bold leading-[1.15] text-white">
+                  <h1
+                    className={`heading-1 font-bold text-white ${
+                      lang === "ar" ? "leading-[1.5]" : "leading-[1.15]"
+                    }`}
+                  >
                     {titleLines.map((line, i) => (
                       <span key={i} className="block">
                         {line}
